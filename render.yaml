@@ -7,15 +7,14 @@ services:
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: prod
-      - key: JDBC_DATABASE_URL
-        sync: false
-      - key: DB_USERNAME
-        sync: false
-      - key: DB_PASSWORD
-        sync: false
-      - key: DB_DRIVER
-        value: com.mysql.cj.jdbc.Driver
-      - key: OPENAI_API_KEY
-        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: foodhub-db
+          property: connectionString
       - key: OPENAI_MODEL
         value: gpt-4o-mini
+databases:
+  - name: foodhub-db
+    databaseName: foodhub
+    user: foodhub
+    plan: free
