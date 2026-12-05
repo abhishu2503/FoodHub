@@ -1,0 +1,4 @@
+<!doctype html><html xmlns:th="http://www.thymeleaf.org"><body>
+<nav th:fragment="nav" class="navbar"><a class="brand" href="/">food<span>hub.</span></a><div class="navlinks"><a href="/">Menu</a><a href="/orders" sec:authorize="isAuthenticated()">My orders</a><a href="/admin" sec:authorize="hasRole('ADMIN')">Admin</a><a href="/cart">Cart <b th:text="${cartCount}">0</b></a><a href="/login" sec:authorize="!isAuthenticated()">Sign in</a><form th:action="@{/logout}" method="post" sec:authorize="isAuthenticated()"><button class="linkbtn">Sign out</button></form></div></nav>
+<div th:fragment="flash" class="messages"><p class="success" th:if="${success}" th:text="${success}"></p><p class="error" th:if="${error}" th:text="${error}"></p></div>
+<footer th:fragment="footer">© 2026 FoodHub <span>Good food. Simple moments.</span></footer></body></html>
